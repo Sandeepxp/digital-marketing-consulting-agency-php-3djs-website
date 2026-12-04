@@ -1,5 +1,13 @@
 # NorthlineX — PHP site (home + sign up + user dashboard + admin)
 
+**Live site: https://northlinex.com** — Digital Marketing Consulting / Agency (PHP + Three.js 3D hero).
+
+## SEO (built in)
+
+Every public page ships with: a keyword-led `<title>` + meta description (trimmed to ~160 chars), canonical URL, `hreflang` alternates for all 6 markets (`/in/ /us/ /uk/ /ca/ /au/ /ae/` + `x-default`), Open Graph + Twitter Card tags, and JSON-LD schema — `ProfessionalService` (+ `knowsAbout`) on the home page, `FAQPage` + `Service` on every service page, and an auto-generated `BreadcrumbList` on every inner page. `sitemap.xml` lists every region × page with `lastmod` / `changefreq` / `priority` and `hreflang` (+ `x-default`); `robots.txt` blocks admin/login/dashboard/payment URLs and points to the sitemap.
+
+After going live, do these once in Admin → Settings: set **Site URL to `https://northlinex.com`** (canonicals, hreflang and the sitemap then all use northlinex.com), then submit `https://northlinex.com/sitemap.xml` in Google Search Console and request indexing for `/in/` and `/us/`. The root `/` is a deliberate 302 geo-redirect to the visitor's market — the indexable home pages are the region URLs, not `/`.
+
 ## Upload / run
 1. Upload this whole folder to any PHP 8.1+ hosting (needs the `pdo_sqlite` extension — standard on cPanel). Make `data/` and `uploads/` writable (chmod 755 / 775).
 2. Open the site. The database is created automatically on first visit.

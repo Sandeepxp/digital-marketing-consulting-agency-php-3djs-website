@@ -1,6 +1,13 @@
 User-agent: *
 Disallow: /admin.php
 Disallow: /dashboard.php
+Disallow: /login.php
+Disallow: /register.php
+Disallow: /logout.php
+Disallow: /enquiry.php
 Disallow: /pay.php
 Disallow: /payu_
+Disallow: /dev-router.php
 Allow: /
+
+Sitemap: https://northlinex.com/sitemap.xml
