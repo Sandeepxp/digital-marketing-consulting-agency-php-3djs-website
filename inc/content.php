@@ -1,0 +1,98 @@
+<?php
+// All marketing copy lives here. Spelling for UK / India / Australia / UAE is adapted by sp(); numbers come from the database.
+const TEAM_SIZE = '15+';
+
+const PILLARS = [
+  'paid' => ['Paid Media', 'Full-funnel paid campaigns on Meta and Google, planned around your margins and built to scale profitably.', ['paid-social', 'paid-search', 'media-strategy']],
+  'creative' => ['Creative', 'Video and photo creative that earns attention in the feed and gives the algorithm something to optimize.', ['performance-creative', 'content-production', 'website-design']],
+  'data' => ['Data & Tracking', 'Measurement you can trust, so every rupee and dollar is attributed and every decision is data-backed.', ['tracking-analytics', 'conversion-rate-optimization']],
+  'growth' => ['Growth & Launch', 'Organic social, content systems and end-to-end launches for brands that want us to carry the weight.', ['organic-social', 'usa-launch']],
+];
+
+const SERVICES = [
+  'paid-social' => ['pillar' => 'paid', 'name' => 'Paid Social (Meta Ads)',
+    'tag' => 'Facebook and Instagram campaigns that turn attention into orders.',
+    'intro' => 'Most Meta accounts leak money in the same places: weak creative testing, messy audiences and tracking that reports the wrong numbers. We rebuild the account around a simple loop: test, read the data, scale what works, cut what does not.',
+    'does' => ['Account audit and structure rebuild (Advantage+, prospecting, retargeting)', 'Weekly creative and audience testing plans', 'Budget pacing and daily optimization', 'Catalogue and dynamic product ads for stores', 'Lead-gen and WhatsApp campaigns for service businesses', 'Clear weekly reports: spend, ROAS, CAC and what we will do next'],
+    'fit' => ['You already spend on Meta and want better return', 'You sell a product with healthy margins', 'You want one team for creative and media'],
+    'faq' => [['Do I pay Meta directly?', 'Yes. Ad spend goes straight from your card to Meta. We charge only our management fee.'], ['What ROAS can I expect?', 'It depends on margin, category, offer and starting point. We set a realistic target after the audit and optimize toward profitable growth, not guarantees.'], ['Do I own the ad account?', 'Always. Accounts, pixels and creatives stay under your ownership.']]],
+  'paid-search' => ['pillar' => 'paid', 'name' => 'Paid Search (Google Ads)',
+    'tag' => 'Capture buyers at the moment they are searching.',
+    'intro' => 'Search and Shopping reward clean structure and honest measurement. We build campaigns around intent, protect your budget with tight negatives and feed Google the conversion data it needs to bid well.',
+    'does' => ['Search, Shopping and Performance Max campaigns', 'Keyword and intent research, negative keyword hygiene', 'Product feed review for Shopping', 'YouTube and Demand Gen where the funnel needs it', 'Conversion tracking and enhanced conversions', 'Search-term and landing-page reviews every week'],
+    'fit' => ['People already search for what you sell', 'You run an online store or a lead-gen service', 'You want Google and Meta managed together'],
+    'faq' => [['Search or Meta first?', 'Search captures existing demand, Meta creates it. We recommend the mix after looking at your category and budget.'], ['Minimum budget?', 'We will tell you honestly if your budget is too small for a channel to work.'], ['Will you manage Shopping feeds?', 'Yes. We review titles, categories and attributes as part of the setup.']]],
+  'media-strategy' => ['pillar' => 'paid', 'name' => 'Media Strategy & Planning',
+    'tag' => 'A budget and channel plan tied to your margins.',
+    'intro' => 'Before spending more, work out what each customer is worth and which channels can earn it back. Our strategy engagement gives you a plan you can run with us or without us.',
+    'does' => ['Unit economics review: AOV, margin, repeat rate, allowable CAC', 'Channel mix and budget allocation', 'Target ROAS and break-even ROAS by channel', 'Testing roadmap for the next 90 days', 'Measurement plan and reporting setup', 'Founder-level walkthrough of the plan'],
+    'fit' => ['You are about to scale spend', 'Numbers from different tools do not agree', 'You want a second opinion on your agency'],
+    'faq' => [['Is this the {fee} call?', 'The strategy call is where we start. A full strategy engagement goes deeper and is scoped after that conversation.'], ['Do I have to hire you after?', 'No lock-in. You decide after the call.'], ['How long does it take?', 'Usually one to two weeks, depending on how much data you can share.']]],
+  'performance-creative' => ['pillar' => 'creative', 'name' => 'Performance Creative',
+    'tag' => 'Ads built around hooks, proof and retention.',
+    'intro' => 'Algorithms reward attention, so creative is the biggest lever left in paid media. We plan creative like an experiment: one idea, several hooks, a clear thing we expect to learn.',
+    'does' => ['UGC-style and founder-led video ads', 'Motion graphics and product explainers', 'Static ads and carousels sized for every placement', 'Hook and angle libraries per product', 'Weekly creative sprints with a clear test plan', 'Creative reporting: what won, what lost and why'],
+    'fit' => ['Your ads feel stale or fatigue quickly', 'You need more variations than your team can make', 'You want creative and media in one loop'],
+    'faq' => [['Do you shoot the video too?', 'Yes. See Content Production for shoot and edit, or send us your own footage.'], ['How many creatives a month?', 'It depends on the plan and budget. We scope volume against what your spend can test.'], ['Who owns the files?', 'You do. We hand over the finished assets and source files.']]],
+  'content-production' => ['pillar' => 'creative', 'name' => 'Content Production',
+    'tag' => 'We shoot your product, edit it and run the ads.',
+    'intro' => 'Good footage is half the battle. Our shoot-edit-run package takes a product from raw idea to live ads: scripting, shooting, editing and launching the creative on Meta.',
+    'does' => ['Product video and photo shoots', 'Scripting and shot lists built around ad hooks', 'Editing, captions, sound and ad-ready cuts', 'Studio and lifestyle photography', 'Cutdowns for Reels, Stories and Shorts', 'Launch and optimization of the finished ads'],
+    'fit' => ['You have a product but no usable content', 'You want shoot, edit and ads handled together', 'You sell on Instagram or a Shopify store'],
+    'faq' => [['Where do shoots happen?', 'We plan this with you. It depends on your product, city and the kind of content we are making.'], ['Can I just buy the content?', 'Yes. We will quote content-only if you prefer to run your own ads.'], ['How long does production take?', 'We agree a timeline after scoping the shoot.']]],
+  'website-design' => ['pillar' => 'creative', 'name' => 'Website & Landing Pages',
+    'tag' => 'Fast pages that give ad traffic a reason to buy.',
+    'intro' => 'Ad traffic is only as good as the page it lands on. We build fast, mobile-first stores and landing pages with the conversion basics done properly: clear offer, proof, trust and a short path to checkout.',
+    'does' => ['Shopify and custom websites', 'Campaign landing pages for each ad angle', 'Product page structure and copy', 'Page speed and Core Web Vitals work', 'Tracking and analytics set up at launch', 'Ongoing A/B tests with the media team'],
+    'fit' => ['Your site is slow or hard to buy from on a phone', 'You send paid traffic to a generic homepage', 'You are launching a new store'],
+    'faq' => [['Which platforms do you build on?', 'Shopify for most stores, custom builds when the project needs it.'], ['Do you write the copy?', 'Yes, with your input on product details and claims.'], ['Can you fix my existing site?', 'Yes. We start with an audit and tell you what is worth changing.']]],
+  'tracking-analytics' => ['pillar' => 'data', 'name' => 'Tracking & Analytics',
+    'tag' => 'Clean, complete data so platforms and people can learn.',
+    'intro' => 'Most agencies run ads. The best ones build the measurement that makes ads work. We audit and rebuild your tracking so platform numbers, store numbers and bank numbers finally agree.',
+    'does' => ['GA4 and Google Tag Manager setup and audit', 'Meta Pixel and Conversion API (server-side tracking)', 'Enhanced conversions and offline conversion imports', 'Live dashboards: spend, ROAS, CAC, LTV', 'Attribution reviews across platforms and store data', 'Documentation so your team can maintain it'],
+    'fit' => ['Platform ROAS and store revenue do not match', 'You lost signal after iOS or browser changes', 'You want one dashboard instead of five tabs'],
+    'faq' => [['What is server-side tracking?', 'Events are sent from your server as well as the browser, so ad platforms see more complete data.'], ['Do I need this to run ads?', 'Basic tracking is a must. Advanced setup pays off as spend grows.'], ['Will I own the dashboards?', 'Yes. They live in your accounts.']]],
+  'conversion-rate-optimization' => ['pillar' => 'data', 'name' => 'Conversion Rate Optimization',
+    'tag' => 'Turn more of the traffic you already pay for into customers.',
+    'intro' => 'A one point lift in conversion rate is worth more than most budget increases. We find where visitors drop off, form a hypothesis, test it and keep what wins.',
+    'does' => ['Funnel analysis from ad click to checkout', 'Heatmaps and session reviews', 'Landing page and product page A/B tests', 'Offer, pricing and messaging tests', 'Checkout friction audit', 'Testing roadmap with expected impact'],
+    'fit' => ['You get traffic but few orders', 'Your cost per click keeps rising', 'You want more from the same budget'],
+    'faq' => [['How long do tests run?', 'Until there is enough data to decide. We explain the trade-offs on each test.'], ['Do you need dev access?', 'For some tests, yes. We work with your developer or ours.'], ['Is this separate from ads?', 'It works best alongside ads, because the creative and the page can be tested together.']]],
+  'organic-social' => ['pillar' => 'growth', 'name' => 'Organic Social & Content Calendar',
+    'tag' => 'A consistent Instagram presence without the scramble.',
+    'intro' => 'Organic social builds trust long before a customer clicks buy. Our content calendar package gives you a plan, ideas and ready-to-post designs, so your brand shows up every week.',
+    'does' => ['Monthly content calendar and post ideas', 'Captions, hashtags and posting schedule', 'Image posts and carousels designed for Instagram', 'Content pillars matched to your audience', 'Monthly review of what performed', 'Option to add reels and video later'],
+    'fit' => ['You post randomly or not at all', 'You want the cheapest way to start with us', 'You need content ideas more than ads'],
+    'faq' => [['What does it include?', 'Calendar, ideas, captions and image posts for Instagram. Video is a separate package.'], ['Do you post for me?', 'We deliver the content and schedule. Posting access is agreed during onboarding.'], ['Starting price?', 'See the Pricing page for the current plan and price.']]],
+  'usa-launch' => ['pillar' => 'growth', 'name' => 'USA Launch Programme',
+    'tag' => 'We build your business for the US market and grow it with you.',
+    'intro' => 'For founders who want a US business without running every moving part. We help source the product, build the store, set up shipping to the USA and then market it for you.',
+    'does' => ['Product sourcing support', 'Store build and branding', 'Shipping and fulfilment set-up for the US', 'Launch campaigns on Meta and Google', 'Creative production for the US audience', 'Monthly growth reviews and scaling'],
+    'fit' => ['You want to sell in the USA from day one', 'You prefer a done-for-you model', 'You are ready to invest monthly in growth'],
+    'faq' => [['Is this only for the USA?', 'Yes. This programme is designed for the US market.'], ['What are the plans?', 'See the Pricing page on the USA site for the three monthly plans.'], ['Do you handle shipping?', 'We set up and manage the shipping process with you. Details are scoped per product.']]],
+];
+
+const PROCESS = [
+  ['Audit', 'We review your ad accounts, tracking, creative and funnel to find where money is leaking.'],
+  ['Build', 'We fix measurement, sharpen the offer and produce the first batch of creative.'],
+  ['Launch', 'Structured tests across audiences and angles, with strict budget pacing and weekly reviews.'],
+  ['Scale', 'We back the winners, feed the creative pipeline and expand across channels, profitably.'],
+];
+
+const HOME_FAQ = [
+  ['Which platforms do you run ads on?', 'Meta (Facebook and Instagram) and Google (Search, Shopping, Performance Max, YouTube), plus other platforms where your audience is.'],
+  ['Do you make the creatives too?', 'Yes. Video and photo creative are produced in-house so creative and media buying stay in one loop.'],
+  ['What ROAS can I expect?', 'It depends on margin, category, offer and starting point. We set realistic targets after the audit and optimize for profitable growth, not guarantees.'],
+  ['Do I own my ad accounts and data?', 'Always. Accounts, pixels, creatives and analytics stay under your ownership with full transparency.'],
+  ['What happens on the strategy call?', 'A one-to-one conversation about your business: where you stand, which channel to start with, budget, target ROAS and a recommended plan. No lock-in.'],
+  ['Who pays for ad spend?', 'You do, directly to Meta or Google. We charge only our management fee.'],
+];
+
+const REGION_COPY = [
+  'in' => 'Built for Indian D2C brands, startups and service businesses. Pricing in rupees, UPI and PayU payments, support on WhatsApp.',
+  'us' => 'For US brands and for founders launching into the US market. Pricing in dollars, with our USA Launch programme.',
+  'uk' => 'Performance marketing for UK brands, with pricing in US dollars.',
+  'ca' => 'Performance marketing for Canadian brands, with pricing in US dollars.',
+  'au' => 'Performance marketing for Australian brands, with pricing in US dollars.',
+  'ae' => 'Performance marketing for brands in the UAE and the wider Middle East, with pricing in US dollars.',
+];
