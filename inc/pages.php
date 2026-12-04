@@ -3,11 +3,13 @@ require_once __DIR__ . '/sections.php';
 
 function org_ld(): array {
   return ['@context' => 'https://schema.org', '@type' => 'ProfessionalService', 'name' => 'NorthlineX', 'url' => origin() . u(), 'email' => contact_email(), 'telephone' => '+' . whatsapp(),
-    'description' => 'Performance marketing consultancy: paid media, creative and measurement.', 'areaServed' => array_column(REGIONS, 'name'), 'logo' => origin() . base() . 'assets/logo_mask.png'];
+    'description' => 'NorthlineX is a digital marketing agency and performance marketing consultancy: paid media, creative and measurement for brands that grow on profit.', 'slogan' => 'Marketing that answers to the P&L.',
+    'knowsAbout' => ['Digital Marketing', 'Performance Marketing', 'Paid Media', 'Meta Ads', 'Google Ads', 'Creative Production', 'Marketing Analytics', 'Conversion Rate Optimization'],
+    'areaServed' => array_column(REGIONS, 'name'), 'logo' => origin() . base() . 'assets/logo_mask.png'];
 }
 
 function page_home(): void {
-  sh_head(['title' => 'NorthlineX | Performance Marketing Consultancy', 'desc' => 'NorthlineX plans, creates and runs paid media for brands that measure growth in profit, not clicks. Meta and Google ads, creative production and tracking.', 'ld' => org_ld()]); ?>
+  sh_head(['title' => 'NorthlineX | Digital Marketing Agency & Performance Marketing Consultancy', 'desc' => 'NorthlineX is a digital marketing agency for brands in India, the USA, UK, Canada, Australia & UAE. Meta & Google ads, creative and tracking — growth measured in profit.', 'ld' => org_ld()]); ?>
 <section class="hero"><div class="wrap hero-g">
   <div>
     <span class="eyebrow">Performance marketing consultancy · <?= e(rc()['name']) ?></span>
@@ -20,7 +22,7 @@ function page_home(): void {
 <?php sec_trust(); sec_pillars(); sec_stories(); sec_cases(); sec_reviews(false); sec_team(); sec_pricing(); sec_band(); sh_foot(); }
 
 function page_solutions(): void {
-  sh_head(['title' => 'Solutions | NorthlineX', 'desc' => 'Paid media, creative, data and tracking, and growth programmes. Digital marketing solutions designed to drive lasting growth.']);
+  sh_head(['title' => 'Digital Marketing Solutions | NorthlineX Agency', 'desc' => 'Digital marketing solutions from NorthlineX: paid media, creative, data & tracking and growth programmes for D2C brands and service businesses.']);
   ph('Solutions', 'Digital marketing designed for <em>lasting growth.</em>', 'Search, social and creative work best when strategy, data and production sit together. Explore how each discipline fits.', ['' => 'Solutions'], '<div class="cta"><a class="btn brand" href="' . e(u('book')) . '">Book a strategy call ' . ARROW . '</a><a class="btn gho" href="' . e(u('contact')) . '">Send a brief</a></div>');
   sec_trust(); $i = 0;
   foreach (PILLARS as $k => [$pn, $pd, $svs]): ?>
@@ -34,7 +36,10 @@ function page_solutions(): void {
 function page_service(string $slug): void {
   $s = SERVICES[$slug]; $pn = PILLARS[$s['pillar']][0];
   $faq = array_map(fn($f) => ['@type' => 'Question', 'name' => tx($f[0]), 'acceptedAnswer' => ['@type' => 'Answer', 'text' => tx($f[1])]], $s['faq']);
-  sh_head(['title' => $s['name'] . ' Agency Services | NorthlineX', 'desc' => $s['tag'] . ' ' . $s['intro'], 'ld' => ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faq]]);
+  sh_head(['title' => $s['name'] . ' | Digital Marketing Agency | NorthlineX', 'desc' => $s['tag'] . ' ' . $s['intro'], 'ld' => ['@context' => 'https://schema.org', '@graph' => [
+    ['@type' => 'FAQPage', 'mainEntity' => $faq],
+    ['@type' => 'Service', 'name' => $s['name'], 'description' => $s['tag'], 'provider' => ['@type' => 'ProfessionalService', 'name' => 'NorthlineX', 'url' => origin() . u()], 'areaServed' => array_column(REGIONS, 'name'), 'url' => origin() . u('solutions/' . $slug)],
+  ]]]);
   ph($pn, e(tx($s['name'])) . ' <em>agency.</em>', $s['tag'], [u('solutions') => 'Solutions', '' => $s['name']], '<div class="cta"><a class="btn brand" href="' . e(u('book')) . '">Book a strategy call · ' . e(fee_txt(rmk())) . ' ' . ARROW . '</a><a class="btn gho" href="' . e(u('contact') . '?s=' . urlencode(explode(' ', $s['name'])[0])) . '">Send a brief</a></div>'); ?>
 <section class="<?= tn() ?>sec"><div class="wrap two">
   <div class="rv"><span class="eyebrow">Overview</span><h2 class="d" style="font-size:clamp(1.8rem,3.2vw,2.6rem)">What this looks like in practice.</h2><p class="lead" style="margin-top:18px"><?= te($s['intro']) ?></p></div>
@@ -57,19 +62,19 @@ function page_service(string $slug): void {
 <?php sec_band(); sh_foot(); }
 
 function page_work(): void {
-  sh_head(['title' => 'Work & Portfolio | NorthlineX', 'desc' => 'Brands and businesses we have worked with: D2C brands, artists and companies across industries.']);
+  sh_head(['title' => 'Our Work & Portfolio | Digital Marketing Agency NorthlineX', 'desc' => 'Digital marketing work by NorthlineX: D2C brands, artists and businesses across industries — campaigns with measurable impact.']);
   ph('Work', 'Digital marketing with <em>measurable impact.</em>', 'From growing D2C brands to established businesses and artists. A look at who we work with and what we make.', ['' => 'Work']);
   sec_cases(); sec_portfolio(false); sec_stories(true); sec_reviews(false); sec_band(); sh_foot(); }
 
 function page_pricing(): void {
-  sh_head(['title' => 'Pricing | NorthlineX', 'desc' => 'Transparent monthly plans for paid media, creative and content. Ad spend is paid directly to the platforms.']);
+  sh_head(['title' => 'Digital Marketing Pricing | NorthlineX Agency Plans', 'desc' => 'Transparent digital marketing pricing: fixed monthly plans for paid media, creative and content. Ad spend is paid directly to the platforms.']);
   ph('Pricing', 'Simple, <em>transparent fees.</em>', 'Ad spend is paid by you directly to Meta or Google. Our fee is separate, so you always see where the money goes.', ['' => 'Pricing']);
   sec_pricing(false, false);
   sec_faq([['Do you take a percentage of ad spend?', 'Our plans are fixed monthly fees. Ad spend is paid by you directly to the platform.'], ['Can I change plans later?', 'Yes. Plans are monthly, and we will help you move up or down as your spend changes.'], ['Which payment methods do you accept?', rmk() === 'in' ? 'UPI, cards and net banking in India through our payment partner, or manual UPI transfer.' : 'Wise or PayPal. We share the details when you place an order.'], ['Not sure which plan fits?', 'Book the {fee} strategy call and we will recommend a plan for your business.']]);
   sec_band(); sh_foot(); }
 
 function page_about(): void {
-  sh_head(['title' => 'About | NorthlineX', 'desc' => 'NorthlineX is a performance marketing consultancy built on measurement. Meet the team and the principles we work by.']);
+  sh_head(['title' => 'About NorthlineX | Digital Marketing Consultancy', 'desc' => 'NorthlineX is a digital marketing consultancy built on measurement: Meta & Google ads, in-house creative and tracking. Meet the team and how we work.']);
   ph('About', 'A consultancy built <em>on measurement.</em>', 'We started NorthlineX to give brands what most agencies skip: honest numbers, creative that earns attention and a plan tied to profit.', ['' => 'About']); ?>
 <section class="<?= tn() ?>sec"><div class="wrap two">
   <div class="rv"><span class="eyebrow">Who we are</span><h2 class="d" style="font-size:clamp(1.8rem,3.2vw,2.6rem)">Strategy, creative and media in one team.</h2></div>
@@ -82,7 +87,7 @@ function page_about(): void {
 <?php sec_team(false); sec_markets(true); sec_band(); sh_foot(); }
 
 function page_careers(): void {
-  sh_head(['title' => 'Careers | NorthlineX', 'desc' => 'Build a career in performance marketing with NorthlineX. We hire media buyers, video editors, designers, developers and content creators.']);
+  sh_head(['title' => 'Careers in Digital Marketing | NorthlineX', 'desc' => 'Build a career in digital marketing with NorthlineX. We hire media buyers, video editors, designers, developers and content creators.']);
   ph('Careers', 'Build a career in <em>performance marketing.</em>', 'We are a growing team that values curiosity, ownership and learning in public. If you like turning data and creativity into real business results, we would like to meet you.', ['' => 'Careers'], '<div class="cta"><a class="btn brand" href="mailto:' . e(contact_email()) . '?subject=Careers%20at%20NorthlineX">Send your CV / portfolio ' . ARROW . '</a></div>'); ?>
 <section class="<?= tn() ?>sec"><div class="wrap two">
   <div class="rv"><span class="eyebrow">Roles we hire for</span><ul class="flist" style="margin-top:6px"><?php foreach (['Media buyers (Meta and Google)', 'Video editors and motion designers', 'Photographers and graphic designers', 'Content strategists and copywriters', 'Web developers (Shopify and PHP)', 'Account managers and analysts'] as $r) echo '<li>' . e($r) . '</li>'; ?></ul></div>
@@ -92,7 +97,7 @@ function page_careers(): void {
 
 function page_contact(): void {
   $sent = isset($_GET['sent']); $err = flash();
-  sh_head(['title' => 'Contact | NorthlineX', 'desc' => 'Tell us about your goals. Send a brief or book a strategy call with NorthlineX.']);
+  sh_head(['title' => 'Contact a Digital Marketing Agency | NorthlineX', 'desc' => 'Contact NorthlineX, a digital marketing agency. Tell us about your goals — send a brief or book a strategy call.']);
   ph('Contact', 'Let\'s talk about <em>better results.</em>', 'Share what you sell, who you sell to and what success looks like. We will reply with next steps.', ['' => 'Contact']); ?>
 <section class="<?= tn() ?>sec"><div class="wrap contact">
   <div class="rv"><span class="eyebrow">What happens next</span>
@@ -104,7 +109,7 @@ function page_contact(): void {
 
 function page_book(): void {
   $err = flash();
-  sh_head(['title' => 'Book a Strategy Call | NorthlineX', 'desc' => 'Book a one-to-one strategy call with NorthlineX. Get a growth plan for your business: channels, budget and target ROAS.']);
+  sh_head(['title' => 'Book a Digital Marketing Strategy Call | NorthlineX', 'desc' => 'Book a one-to-one digital marketing strategy call with NorthlineX. Get a growth plan: channels, budget and target ROAS.']);
   ph('Strategy call', 'Book your <em>strategy call.</em>', '', ['' => 'Book a call']); ?>
 <section class="<?= tn() ?>sec"><div class="wrap"><?php sec_book($err); ?></div></section>
 <?php sec_faq(array_slice(HOME_FAQ, 4, 2)); sh_foot(); }

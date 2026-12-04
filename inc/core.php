@@ -46,26 +46,49 @@ function money_r(int $n): string { return money($n, rmk()); }
 const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const CARET = '<svg class="car" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>';
 
+/* ---------- SEO: BreadcrumbList schema from the current path ---------- */
+function breadcrumb_ld(string $path): ?array {
+  $path = trim($path, '/');
+  if ($path === '') return null;
+  $segs = explode('/', $path);
+  $items = [['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => origin() . u()]];
+  $labels = ['solutions' => 'Solutions', 'work' => 'Work', 'pricing' => 'Pricing', 'about' => 'About', 'careers' => 'Careers', 'contact' => 'Contact', 'book' => 'Book a Strategy Call', 'privacy' => 'Privacy Policy', 'terms' => 'Terms of Service', 'refunds' => 'Refund & Cancellation Policy'];
+  $acc = '';
+  foreach ($segs as $i => $s) {
+    $acc .= ($acc === '' ? '' : '/') . $s;
+    $name = $labels[$s] ?? null;
+    if ($name === null && $i === 1 && $segs[0] === 'solutions' && isset(SERVICES[$s])) $name = SERVICES[$s]['name'];
+    if ($name === null) $name = ucwords(str_replace('-', ' ', $s));
+    $items[] = ['@type' => 'ListItem', 'position' => $i + 2, 'name' => $name, 'item' => origin() . u($acc)];
+  }
+  return ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $items];
+}
+
 /* ---------- shell ---------- */
 function sh_head(array $m): void {
   $path = $GLOBALS['PATH'] ?? '';
-  $title = $m['title'] ?? SITE; $desc = tx($m['desc'] ?? 'NorthlineX is a performance marketing consultancy: paid media, creative and measurement for brands that grow on profit.');
+  $title = $m['title'] ?? SITE; $desc = tx($m['desc'] ?? 'NorthlineX is a digital marketing agency and performance marketing consultancy: paid media, creative and measurement for brands that grow on profit.');
+  if (strlen($desc) > 160) $desc = rtrim(substr($desc, 0, 157)) . '...';
   $canon = origin() . u($path);
   $me = me(); $GLOBALS['ME'] = $me;
   $og = media('og');
   echo '<!doctype html><html lang="' . e(rc()['hl']) . '" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">';
   echo '<title>' . e($title) . '</title><meta name="description" content="' . e($desc) . '">';
-  if (!empty($m['noindex'])) echo '<meta name="robots" content="noindex">';
+  if (!empty($m['noindex'])) echo '<meta name="robots" content="noindex, follow">';
+  else echo '<meta name="robots" content="index, follow, max-image-preview:large">';
   echo '<link rel="canonical" href="' . e($canon) . '">';
   foreach (REGIONS as $c => $r) echo '<link rel="alternate" hreflang="' . e($r['hl']) . '" href="' . e(origin() . u($path, $c)) . '">';
   echo '<link rel="alternate" hreflang="x-default" href="' . e(origin() . u($path, 'us')) . '">';
-  echo '<meta property="og:type" content="website"><meta property="og:site_name" content="NorthlineX"><meta property="og:title" content="' . e($title) . '"><meta property="og:description" content="' . e($desc) . '"><meta property="og:url" content="' . e($canon) . '">';
-  if ($og) echo '<meta property="og:image" content="' . e(origin() . base() . $og) . '"><meta name="twitter:card" content="summary_large_image">';
+  echo '<meta property="og:type" content="website"><meta property="og:site_name" content="NorthlineX"><meta property="og:locale" content="' . e(rc()['hl']) . '"><meta property="og:title" content="' . e($title) . '"><meta property="og:description" content="' . e($desc) . '"><meta property="og:url" content="' . e($canon) . '">';
+  if ($og) echo '<meta property="og:image" content="' . e(origin() . base() . $og) . '"><meta property="og:image:alt" content="NorthlineX — Digital Marketing Agency"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' . e($title) . '"><meta name="twitter:description" content="' . e($desc) . '"><meta name="twitter:image" content="' . e(origin() . base() . $og) . '">';
+  else echo '<meta name="twitter:card" content="summary"><meta name="twitter:title" content="' . e($title) . '"><meta name="twitter:description" content="' . e($desc) . '">';
   echo '<meta name="theme-color" content="#0f1f4d"><link rel="icon" href="' . e(base() . favicon_href()) . '">';
   echo '<link rel="preload" href="' . e(base()) . 'assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>';
   echo '<link rel="stylesheet" href="' . e(base() . av('assets/site.css')) . '">' . logo_css();
   echo '<script>try{var t=localStorage.getItem("nx-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}document.documentElement.className="js"</script>';
   if (!empty($m['ld'])) echo '<script type="application/ld+json">' . json_encode($m['ld'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>';
+  $bc = breadcrumb_ld($path);
+  if ($bc) echo '<script type="application/ld+json">' . json_encode($bc, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>';
   echo '</head><body><a class="skip" href="#main">Skip to content</a>';
   sh_header();
   echo '<main id="main">';
