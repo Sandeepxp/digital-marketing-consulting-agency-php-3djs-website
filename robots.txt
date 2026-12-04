@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin.php
+Disallow: /dashboard.php
+Disallow: /pay.php
+Disallow: /payu_
+Allow: /
